@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Social Energy Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Social Energy Tracker</h1>
+    <p class="tagline">Log interactions → see who/what gives or drains your energy.</p>
+  </header>
+
+  <main class="container grid">
+    <!-- Form -->
+    <section class="card">
+      <h2>Add Interaction</h2>
+      <form id="entry-form">
+        <div class="row">
+          <label>Date & Time
+            <input type="datetime-local" id="dt" required />
+          </label>
+          <label>Duration (mins)
+            <input type="number" id="duration" min="0" placeholder="e.g., 45" required />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Type
+            <select id="itype" required>
+              <option value="">Select</option>
+              <option>Call</option>
+              <option>Meeting</option>
+              <option>Chat</option>
+              <option>Video Call</option>
+              <option>Hangout</option>
+              <option>Family</option>
+              <option>Networking</option>
+            </select>
+          </label>
+          <label>People (comma-separated)
+            <input type="text" id="people" placeholder="e.g., Aditi, Karan" />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Mood Before
+            <select id="moodBefore" required>
+              <option>Happy</option><option>Calm</option><option>Neutral</option>
+              <option>Anxious</option><option>Stressed</option><option>Sad</option>
+              <option>Low-Energy</option>
+            </select>
+          </label>
+          <label>Mood After
+            <select id="moodAfter" required>
+              <option>Happy</option><option>Calm</option><option>Neutral</option>
+              <option>Anxious</option><option>Stressed</option><option>Sad</option>
+              <option>Low-Energy</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Energy Score After (1–10)
+          <input type="number" id="energy" min="1" max="10" required placeholder="e.g., 7" />
+        </label>
+
+        <label>Notes
+          <input type="text" id="notes" placeholder="e.g., long stand-up drained me" />
+        </label>
+
+        <div class="row">
+          <button type="submit" class="primary">Add</button>
+          <button type="button" id="clear-all" class="ghost">Clear All</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Stats -->
+    <section class="card">
+      <h2>Quick Stats</h2>
+      <div class="stats">
+        <div class="stat"><div class="stat-label">Entries</div><div class="stat-value" id="s-count">0</div></div>
+        <div class="stat"><div class="stat-label">Avg Energy</div><div class="stat-value" id="s-avg">–</div></div>
+        <div class="stat"><div class="stat-label">Top Person</div><div class="stat-value" id="s-top-person">–</div></div>
+      </div>
+      <div class="insight" id="insight">Add a few entries to unlock insights.</div>
+      <div class="actions">
+        <button id="export-csv">Export CSV</button>
+        <button id="export-json">Export JSON</button>
+        <button id="import-json">Import JSON</button>
+        <input type="file" id="file-input" accept=".json" style="display:none" />
+      </div>
+    </section>
+
+    <!-- Filters + Table -->
+    <section class="card span-2">
+      <h2>History</h2>
+      <div class="filters">
+        <input type="text" id="q" placeholder="Search people/notes…" />
+        <select id="f-type">
+          <option value="">All types</option>
+          <option>Call</option><option>Meeting</option><option>Chat</option>
+          <option>Video Call</option><option>Hangout</option><option>Family</option><option>Networking</option>
+        </select>
+        <select id="f-mood">
+          <option value="">Any mood after</option>
+          <option>Happy</option><option>Calm</option><option>Neutral</option>
+          <option>Anxious</option><option>Stressed</option><option>Sad</option><option>Low-Energy</option>
+        </select>
+        <input type="month" id="f-month" />
+        <button id="clear-filters" class="ghost">Clear</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>Date</th><th>Type</th><th>People</th>
+              <th>Duration</th><th>Mood Before → After</th>
+              <th>Energy</th><th>Notes</th><th></th>
+            </tr>
+          </thead>
+          <tbody><!-- rows --></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="card">
+      <h2>Avg Energy by Person</h2>
+      <canvas id="personChart" height="220"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Avg Energy by Type</h2>
+      <canvas id="typeChart" height="220"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Energy Over Time</h2>
+      <canvas id="timeChart" height="220"></canvas>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Made by Gayu · Day 2 – Social Energy Tracker</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
